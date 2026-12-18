@@ -17,7 +17,7 @@ An offline-first Korean ↔ English translator: complete Hangul coverage, a 70,0
 This is not a claim that every Korean word or sentence is covered, and it is not a replacement for a production NMT system:
 
 - The **script layer is complete** for modern Hangul: all 11,172 syllables, jamo, and romanization.
-- The **lexicon is the Korean Basic Dictionary** (70,067 senses, 45,900 headwords) plus a 202-word core list and a 114-phrase book. That is a large open dictionary, not every word in existence.
+- The **lexicon is the Korean Basic Dictionary** (70,067 senses, 45,900 headwords) plus a 202-word core list and a 113-phrase book. That is a large open dictionary, not every word in existence.
 - The **morphology is table-driven**, not a full morphological analyzer. Common verbs, adjectives, particles, and contractions are covered; uncommon irregulars, compound verbs, or unusually spaced input may be reported as unknown.
 - **Unknown forms are surfaced**, not silently invented: the UI/CLI shows the romanization and a Naver link, and the result is marked partial.
 - Without Papago, full-sentence English→Korean is limited to simple SVO sentences. Idioms, complex syntax, and figurative language need Papago (or another NMT service).
