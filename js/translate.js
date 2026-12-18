@@ -364,6 +364,7 @@ function buildEnglishSentence(words, context) {
         return {
           translation: `${noun.ko}${particle(noun.ko, "subject")} ${row[0]}`,
           method: "sentence",
+          words: englishWordRows(words),
           notes: [],
         };
       }
