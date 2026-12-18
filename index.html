@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Korean Translator — Hangul to English and back</title>
+  <meta name="description" content="Offline-first Korean ↔ English translator with complete Hangul coverage, a 70,000-sense Korean Basic Dictionary, and Naver dictionary links.">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Korean ↔ English · offline-first</p>
+    <h1>Korean Translator</h1>
+    <p class="lede">
+      Every modern Hangul syllable is supported, 70,000+ dictionary senses are searched offline,
+      and every word gets a Naver Dictionary link.
+    </p>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" class="tab active" data-tab="translate">Translate</button>
+    <button type="button" class="tab" data-tab="dictionary">Dictionary</button>
+    <button type="button" class="tab" data-tab="hangul">Hangul lab</button>
+  </nav>
+
+  <main>
+    <section id="panel-translate" class="panel active" aria-labelledby="translate-title">
+      <h2 id="translate-title">Translate</h2>
+      <div class="grid">
+        <div class="card">
+          <label class="label" for="source">Korean or English</label>
+          <textarea id="source" rows="5" spellcheck="false" placeholder="학교에 가요&#10;I go to school"></textarea>
+          <div class="toolbar">
+            <span id="direction" class="pill">Auto-detect</span>
+            <button id="translate-btn" class="primary" type="button">Translate</button>
+          </div>
+          <div id="examples" class="chips" aria-label="Example sentences"></div>
+          <label class="check">
+            <input type="checkbox" id="papago">
+            Use Papago (local proxy) for full sentences
+          </label>
+          <p id="translate-status" class="status" role="status"></p>
+        </div>
+
+        <div class="card result-card">
+          <div class="result-head">
+            <h2 id="result-title">Result</h2>
+            <a id="naver-source" class="button-link" href="#" target="_blank" rel="noopener">Naver ↗</a>
+          </div>
+          <div id="result-empty" class="empty">Enter text, then translate.</div>
+          <div id="result" hidden>
+            <div id="result-text" class="result-text"></div>
+            <div id="result-badges" class="badges"></div>
+            <ul id="result-notes" class="notes"></ul>
+            <div id="result-words" class="words"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-dictionary" class="panel" aria-labelledby="dictionary-title">
+      <h2 id="dictionary-title">Dictionary</h2>
+      <p class="muted">
+        70,067 senses from 45,900 headwords, loaded on first use. Search Korean, English, or romanization.
+      </p>
+      <div class="card">
+        <input id="dict-search" type="search" placeholder="학교, school, hakgyo…" autocomplete="off" aria-label="Dictionary search">
+        <p id="dict-status" class="status" role="status">Loading the dictionary…</p>
+        <div id="dict-results" class="dict-results"></div>
+      </div>
+    </section>
+
+    <section id="panel-hangul" class="panel" aria-labelledby="hangul-title">
+      <h2 id="hangul-title">Hangul lab</h2>
+      <div class="grid">
+        <div class="card">
+          <label class="label" for="hangul-input">Korean text</label>
+          <textarea id="hangul-input" rows="3" spellcheck="false" placeholder="한국어"></textarea>
+          <dl class="stats">
+            <div><dt>Syllables</dt><dd id="h-syllables">0</dd></div>
+            <div><dt>Jamo</dt><dd id="h-jamo">0</dd></div>
+            <div><dt>Romanization</dt><dd id="h-roman" class="small"></dd></div>
+          </dl>
+          <div id="h-breakdown" class="breakdown"></div>
+        </div>
+
+        <div class="card">
+          <h3>Build a syllable</h3>
+          <div class="builder">
+            <select id="b-cho" aria-label="Initial consonant"></select>
+            <span class="plus">+</span>
+            <select id="b-jung" aria-label="Vowel"></select>
+            <span>+</span>
+            <select id="b-jong" aria-label="Final consonant"></select>
+            <output id="b-output" class="output">한</output>
+          </div>
+          <p id="b-info" class="muted"></p>
+          <button id="verify-syllables" type="button" class="primary">Verify all 11,172 syllables</button>
+          <p id="verify-result" class="status" role="status"></p>
+        </div>
+      </div>
+
+      <div class="card scope">
+        <h3>What “all Korean words” means here</h3>
+        <p>
+          The script layer is total: all 11,172 modern syllables decompose and recompose, and any
+          Hangul syllable can be analyzed or built. The lexicon layer is the Korean Basic
+          Dictionary — 70,067 senses across 45,900 headwords — plus morphology for particles
+          and endings. It is not a claim that every Korean word in existence is in the lexicon.
+          An unknown form is shown with its romanization and a Naver link, not silently guessed.
+        </p>
+        <p>
+          Full-sentence machine translation is available through the optional Papago proxy.
+          Without it, the engine translates words, phrases, and simple sentences offline.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Dictionary: National Institute of Korean Language, Korean Basic Dictionary
+      (한국어기초사전), CC BY-SA 3.0. Code: MIT. Naver links are deep links; no Naver data is scraped.
+    </p>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

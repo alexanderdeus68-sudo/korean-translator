@@ -1,0 +1,16 @@
+{
+  "name": "korean-translator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first Korean <-> English translator with complete Hangul coverage and Naver dictionary links",
+  "scripts": {
+    "start": "node server/static.js",
+    "papago": "node server/papago.js",
+    "test": "node --test",
+    "translate": "node bin/translator.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
