@@ -208,6 +208,14 @@ function renderResult(result) {
   }
 
   renderWords(result.words, result.method, result.from);
+
+  if (window.matchMedia("(max-width: 820px)").matches) {
+    const box = document.getElementById("result");
+    const rect = box.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 }
 
 async function handleTranslate() {
